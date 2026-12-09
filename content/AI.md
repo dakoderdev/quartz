@@ -1,0 +1,9 @@
+Not really intelligent as the name suggests but really useful. Also an umbrella for a lot of things, kind of a shame it often gets conflated with [[LLM’s]] (I'll probably do the same here at times so pardon me).
+
+I think the main thing that AI proves right now is that a dumbass in motion is always better than a smart person who's overthinking. Like, I'm not about to claim here that all the people who use AI to make stuff are some crazy geniuses or something. 
+
+But idk man, they're still making stuff with it. And we can talk about quality till the cows come home, and a lot of people would be right to point out the issues. But the truth of the matter is, people consume AI content constantly, even down to the apps and software they use, so they don't even realize it. Which is why I'm not someone who thinks we should be thinking about AI as some fad that is going to disappear or that there's no use for it.
+
+I feel like a lot of the people complaining about AI, specially AI in code, are just doing it as some form of moral pearl clutching that they feel they are obligated to do, while seconds later they go watch a whole series about AI fruits cheating on each other or sum. It's sort of ironic really, but I do understand why that happens, since a lot of these people have artistic inclinations and they feel scared that AI will replace their jobs (which imo it will never, human art will always have a place in the table).
+
+My philosophy right now is to learn how to hate AI BETTER. Talking about AI pictures is some weak sauce bs, I really want to see people get down to the nitty gritty and see what things we can change about these models or AROUND these models in order to improve them. Because they're full of issues, and I already see a lot of the AI workflow changing massively in the next few years as it already has been changing.

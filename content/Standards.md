@@ -1,0 +1,1 @@
+Encode your standards into the machine. [[LLM’s]] nor [[AI]] 

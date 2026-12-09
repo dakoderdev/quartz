@@ -1,0 +1,3 @@
+I mean, they're kinda cool, they produce a lot of interesting stuff. But they also can become a crutch just as easy. I still think, that if us, as a society, were a little less scared of them, we'd actually be able to understand them more and use them better. I think the snobbish take of being like "Learning [[AI|AI]] is bad and you should avoid using it!" is juvenile and often just comes from artists, which is understandable, but also it means they mean they miss a lot of the nuance over the uses of AI.
+
+#llm

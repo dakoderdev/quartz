@@ -1,0 +1,3 @@
+Also known as Lauren Tan. A really famous software engineer at grok (ew) who's really controversial. Some people love her, some people hate her. I'm somewhere in the middle, I think what she proposes is pretty interesting, and she does seem incredibly smart. But I also think that her ideas come from her incredibly privileged position of being able to burn a million tokens per session and do whatever. Some of the systems she proposes are too expensive, but it's still good to mine out the stuff that she says that could potentially be useful. Some of that stuff is already here on this garden.
+
+![[Pasted image 20261209005651.png]]

@@ -1,0 +1,3 @@
+Again, another teaching I learnt from [[Scott Jenson]]. I think in the age of [[LLM’s]] we are so accustomed to getting in this sort of crazy rabbithole where we just talk and talk to our [[AI|AI]]'s, that we leave no time to actually stop, reflect, and THINK before replying or utilizing it. 
+
+[[MA (Negative Space)|MA]] is sort of exactly that concept, the importance of that negative space between the doing. It's just as much a part of the process as the actual developing or creating or whatever.
