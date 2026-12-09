@@ -71,14 +71,14 @@ plugins:
         depth: -1
         scale: 0.9
         repelForce: 0.5
-        centerForce: 0.2
+        centerForce: 0.1
         linkDistance: 30
         fontSize: 0.6
         opacityScale: 1
         removeTags: []
         showTags: true
         focusOnHover: true
-        enableRadial: true
+        enableRadial: false
     layout:
       position: right
       priority: 10
