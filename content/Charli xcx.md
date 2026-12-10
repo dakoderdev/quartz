@@ -1,4 +1,4 @@
-Totally unrelated to most of the stuff on this garden, but I just had to include her because I think she's so chic. There's few artists that I feel like I connect to in the way that I do with her. Her work constantly inspires mine, both through the visuals, and through the ways she manage to push herself to do something different and interesting. 
+There's few artists that I feel like I connect to in the way that I do with her. Her work constantly inspires mine, both through the visuals, and through the ways she manage to push herself to do something different and interesting. 
 
 Her work constantly pushes [[pop culture]] into new places, I find that a lot of artists follow her trail, even years down the line.
 
