@@ -116,6 +116,11 @@ body {
     column-gap: var(--gutter);
     row-gap: 0;
     padding: var(--bar) var(--gutter) 0 0;
+    // short notes: stretch the page to the viewport so the footer rests at the bottom
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto;
 
     // the left sidebar dissolves: its pieces are placed one by one
     & .sidebar.left {
@@ -125,6 +130,7 @@ body {
     // the right sidebar becomes a row of cards under the note
     & .sidebar.right {
       grid-area: end;
+      align-self: start; // the end row stretches to push the footer down; the cards should not
       position: static;
       height: auto;
       flex-direction: row;
@@ -168,6 +174,7 @@ body {
 
     & footer {
       grid-area: foot;
+      align-self: end;
     }
 
     // wide screens: the graph and backlinks leave the end matter and ride along
@@ -176,7 +183,8 @@ body {
       grid-template-columns: var(--rail) minmax(0, 1fr) var(--aside);
       grid-template-areas:
         "rail main aside"
-        "rail foot foot";
+        "rail foot aside";
+      grid-template-rows: 1fr auto;
 
       & .sidebar.right {
         grid-area: aside;
@@ -291,6 +299,20 @@ body {
     // the collapse chevron
     svg {
       display: none;
+    }
+  }
+
+  // above mobile width the index is always open: the heading is not a button, and a
+  // "collapsed" state left over from a phone-sized window is ignored
+  @media all and not ($mobile) {
+    .desktop-explorer {
+      pointer-events: none;
+    }
+    &.collapsed > .explorer-content {
+      height: auto !important;
+      margin-top: 0.5rem !important;
+      visibility: visible !important;
+      transform: none !important;
     }
   }
 
@@ -683,7 +705,6 @@ blockquote {
     font-weight: 400;
     font-style: italic;
     line-height: 1.65;
-    color: var(--tertiary);
     margin: 0.5rem 0;
   }
 }
@@ -712,10 +733,87 @@ td {
 .popover > .popover-inner {
   border-radius: var(--radius);
   border: var(--hairline);
-  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.35);
+  // faint ring so the card still reads on dark backgrounds
+  box-shadow:
+    0 0 0 1px rgba(128, 128, 128, 0.12),
+    0 30px 70px -20px rgba(0, 0, 0, 0.35);
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  max-width: 90vw;
 
-  .article-title {
-    font-size: 2.5rem;
+  // thin scrollbar that stays clear of the rounded corners
+  scrollbar-width: thin;
+  scrollbar-color: var(--lightgray) transparent;
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin: calc(var(--radius) + 4px) 0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--lightgray);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  // text/page popovers only (image and pdf popovers stay edge to edge)
+  &:not([data-content-type*="image"]):not([data-content-type*="pdf"]) {
+    padding: 1.25rem 1.5rem 1.5rem;
+
+    // content can never widen the card
+    > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+    overflow-wrap: anywhere;
+
+    // the "home > page" trail and other page chrome
+    .breadcrumb-container,
+    .toc,
+    .backlinks,
+    .graph,
+    .page-footer {
+      display: none;
+    }
+
+    .article-title {
+      font-size: 2.5rem;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      text-wrap: balance;
+    }
+
+    img,
+    video,
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+    img {
+      display: block;
+      margin-inline: auto;
+      max-height: 16rem;
+      object-fit: cover;
+    }
+    figure {
+      margin: 1rem 0;
+    }
+
+    // wide blocks scroll on their own instead of stretching the card
+    pre,
+    table,
+    .table-container,
+    mjx-container {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    iframe {
+      max-width: 100%;
+      border: 0;
+      border-radius: var(--radius);
+    }
   }
 }
 
@@ -725,7 +823,7 @@ td {
 footer {
   @include label;
   margin: 6rem 0 0;
-  padding: 1.25rem 0 2.5rem;
+  padding: 1.25rem 0 1.25rem;
   border-top: var(--rule);
   opacity: 1;
   display: flex;
@@ -767,6 +865,104 @@ footer {
     from {
       opacity: 0;
       transform: translateY(18px);
+    }
+  }
+}
+
+// ============================================================================
+// SCROLLBARS: scrolling still works, the bars just never draw
+// ============================================================================
+.explorer,
+.explorer *,
+.sidebar.right,
+.sidebar.right * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ============================================================================
+// MOBILE: a single column, the end matter stacked, the footer at the bottom
+// ============================================================================
+@media all and ($mobile) {
+  // the title stays on one line, a touch smaller
+  .page-title {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+
+    &,
+    & a {
+      white-space: nowrap;
+    }
+  }
+
+  // search collapses to a round icon button
+  .search {
+    width: auto;
+  }
+  // ...styled like the theme and reader buttons beside it: no outline, a soft hover,
+  // and the same 24px icon
+  .search > .search-button {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    padding: 0;
+    gap: 0;
+    border: none;
+    color: var(--dark);
+
+    &:hover {
+      background: var(--highlight);
+    }
+    & > p {
+      display: none;
+    }
+    & > svg {
+      @include pixel-svg("search", 24px);
+      color: var(--dark);
+    }
+  }
+
+  .page > #quartz-body {
+    // short notes: stretch to the viewport so the footer rests at the bottom (the
+    // second row holds the note, and takes up the slack)
+    box-sizing: border-box;
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto auto auto;
+
+    // graph and backlinks: full-width cards, one under the other
+    & .sidebar.right {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 1rem;
+      padding: 3rem 0 0;
+
+      & > * {
+        flex: none;
+        min-width: 0;
+        border: var(--hairline);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        background: var(--light);
+      }
+      // the date and reading time are a plain line, not a card
+      & > .content-meta {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        background: none;
+      }
+      & > .toc {
+        display: none;
+      }
+    }
+
+    & footer {
+      margin-top: 2.5rem;
     }
   }
 }
